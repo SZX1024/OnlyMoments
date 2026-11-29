@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "only-moments",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/rss.xml", "/media/*", "/m/*", "/manifest.webmanifest"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "only-moments-db",
+      "database_id": "c044b336-3f5b-487b-89da-5ca7fa264588",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // 可选：如果未开通 Cloudflare R2（免绑卡部署），可整段注释掉 r2_buckets，系统将自动切换为纯外链模式
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "only-moments-media"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "only-moments",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply only-moments-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply only-moments-db --remote",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.6",
+    "hono": "^4.7.10",
+    "lucide-react": "^0.511.0",
+    "marked": "^15.0.12",
+    "photoswipe": "^5.4.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.0.10",
+    "@cloudflare/workers-types": "^4.20250516.0",
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.16.1"
+  }
+}

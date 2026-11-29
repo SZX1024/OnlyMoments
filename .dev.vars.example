@@ -1,0 +1,8 @@
+# 管理员登录密码（生产环境建议使用 pbkdf2$iterations$salt$hash 格式或强密码）
+ADMIN_PASSWORD=admin123
+# 会话签名密钥（建议使用 64 位以上随机字符串）
+SESSION_SECRET=dev-session-secret-change-me-in-production-64chars-hex
+# 访客 IP 哈希盐值（用于点赞防重与评论限流）
+IP_HASH_SALT=dev-ip-salt-change-me-in-production
+# 可选：若为 R2 绑定了公开访问域名（如 https://media.example.com），填写后媒体链接将直接使用该域名
+R2_PUBLIC_URL=
